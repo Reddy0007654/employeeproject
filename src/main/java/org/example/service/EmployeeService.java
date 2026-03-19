@@ -35,14 +35,9 @@ public class EmployeeService {
 
     public EmployeeDTO updateEmployee(String id, EmployeeDTO dto) {
 
+
         Employee employee = employeeRespository.findById(id).orElseThrow(() -> new RuntimeException("Employee not found"));
-        employee.setName(dto.getName());
-        employee.setDoj(dto.getDoj());
-        employee.setAge(dto.getAge());
-        employee.setRole(dto.getRole());
-        employee.setSalary(dto.getSalary());
-        employee.setMarried(dto.isMarried());
-        employee.setAddress(employeeMapper.toEntity(dto).getAddress());
+        employeeMapper.updateEmployeeFromDto(dto, employee);
         Employee updatedEmployee = employeeRespository.save(employee);
 
         return employeeMapper.toDTO(updatedEmployee);
