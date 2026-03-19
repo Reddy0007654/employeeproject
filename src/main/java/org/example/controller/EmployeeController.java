@@ -1,11 +1,8 @@
 package org.example.controller;
 
-import org.example.entity.Employee;
+import org.example.model.EmployeeDTO;
 import org.example.service.EmployeeService;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/employees")
@@ -20,27 +17,21 @@ public class EmployeeController {
     //POST create employee
 
     @PostMapping
-    public Employee createEmployee(@RequestBody Employee employee) {
-        return employeeService.saveEmployee(employee);
+    public EmployeeDTO createEmployee(@RequestBody EmployeeDTO dto) {
+        return employeeService.saveEmployee(dto);
     }
 
-    //Get- Get Employee by ID
+    //Get Employee by ID
 
     @GetMapping("/{id}")
-    public Optional<Employee> getEmployeeById(@PathVariable String id) {
-        return employeeService.getEmployeeById(id);
-    }
-
-    //Get - Get all employees
-    @GetMapping
-    public List<Employee> getAllEMployees() {
-        return employeeService.getAllEmployees();
+    public EmployeeDTO getEmployee(@PathVariable String id) {
+        return employeeService.getEmployee(id);
     }
 
     //PUT --Update Employee
     @PutMapping("{id}")
-    public Employee updateEmployee(@PathVariable String id, @RequestBody Employee employee) {
-        return employeeService.updateEmployee(id, employee);
+    public EmployeeDTO updateEmployee(@PathVariable String id, @RequestBody EmployeeDTO dto) {
+        return employeeService.updateEmployee(id, dto);
     }
 
     //DELETE - delete employee

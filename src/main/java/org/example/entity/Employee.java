@@ -1,8 +1,12 @@
 package org.example.entity;
 
 
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
 import lombok.Data;
+
+import java.util.Date;
 
 @Entity
 @Data
@@ -16,12 +20,11 @@ public class Employee {
     private String name;
     private String role;
     private int age;
-    private String doj;
+    private Date doj;
     private double salary;
     private boolean married;
 
-    @OneToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "address_id")
+    @OneToOne
     private Address address;
 
 
