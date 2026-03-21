@@ -5,6 +5,7 @@ import org.example.model.EmployeeDTO;
 import org.mapstruct.BeanMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingTarget;
+import org.mapstruct.NullValuePropertyMappingStrategy;
 
 @Mapper(componentModel = "spring")
 public interface EmployeeMapper {
@@ -13,6 +14,6 @@ public interface EmployeeMapper {
 
     EmployeeDTO toDTO(Employee entity);
 
-    @BeanMapping
+    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     void updateEmployeeFromDto(EmployeeDTO dto, @MappingTarget Employee entity);
 }

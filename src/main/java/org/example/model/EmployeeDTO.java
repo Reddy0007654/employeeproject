@@ -14,6 +14,7 @@ public class EmployeeDTO {
     private Date doj;
     private double salary;
     private boolean married;
+    private boolean active=true;
     private AddressDTO address;
 
 

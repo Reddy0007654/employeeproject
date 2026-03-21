@@ -7,6 +7,9 @@ import org.example.model.EmployeeDTO;
 import org.example.repository.AddressRespository;
 import org.example.repository.EmployeeRespository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 public class EmployeeService {
@@ -22,13 +25,17 @@ public class EmployeeService {
     }
 
     //Save Employee
+    @Transactional
     public EmployeeDTO saveEmployee(EmployeeDTO dto) {
         Employee employee = employeeMapper.toEntity(dto);
-
-        Address savedAddress = addressRepository.save(employee.getAddress());
-        employee.setAddress(savedAddress);
+        employee.setId(generateNewEmployeeId());
         Employee savedEmployee = employeeRespository.save(employee);
         return employeeMapper.toDTO(savedEmployee);
+    }
+
+    private String generateNewEmployeeId() {
+        long count = employeeRespository.count() + 1;
+        return String.format("E%05d", count); // E00001, E00002, etc.
     }
 
 //Update Employee
@@ -38,6 +45,8 @@ public class EmployeeService {
 
         Employee employee = employeeRespository.findById(id).orElseThrow(() -> new RuntimeException("Employee not found"));
         employeeMapper.updateEmployeeFromDto(dto, employee);
+
+
         Employee updatedEmployee = employeeRespository.save(employee);
 
         return employeeMapper.toDTO(updatedEmployee);
@@ -60,6 +69,42 @@ public class EmployeeService {
         Employee employee = employeeRespository.findById(id).orElseThrow(() -> new RuntimeException("Employe not found"));
         addressRepository.delete(employee.getAddress());
         employeeRespository.delete(employee);
+    }
+
+    // patch update
+    public  EmployeeDTO updateActiveStatus(String id, Boolean active){
+
+        Employee employee = employeeRespository.findById(id).orElseThrow(()  -> new RuntimeException("Employee not found"));
+
+        employee.setActive(active);
+
+        Employee updatedEmployee = employeeRespository.save(employee);
+
+        return  employeeMapper.toDTO(updatedEmployee);
+    }
+
+    //Bonus Update
+    @Transactional
+    public List<EmployeeDTO> applyBouns(String role){
+
+        List<Employee> employees;
+
+        if(role != null && !role.isEmpty()){
+
+            employees = employeeRespository.findByRole(role);
+        } else {
+
+            employees = employeeRespository.findAll();
+        }
+
+        for(Employee e : employees){
+
+            double bounsPercentage = "SCRUM_MASTER".equalsIgnoreCase(e.getRole()) ? 5 : 10;
+            e.setSalary(e.getSalary() + (e.getSalary() *bounsPercentage/100));
+        }
+
+        List<Employee> updateEmployees = employeeRespository.saveAll(employees);
+        return updateEmployees.stream().map(employeeMapper::toDTO).toList();
     }
 
 

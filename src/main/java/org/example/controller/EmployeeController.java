@@ -4,6 +4,8 @@ import org.example.model.EmployeeDTO;
 import org.example.service.EmployeeService;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/employees")
 public class EmployeeController {
@@ -38,5 +40,19 @@ public class EmployeeController {
     @DeleteMapping("{id}")
     public void deleteEmployee(@PathVariable String id) {
         employeeService.deleteEmployee(id);
+    }
+
+    //Patch
+    @PatchMapping("/{id}/active")
+    public EmployeeDTO updateActiveStatus(@PathVariable String id, @RequestParam Boolean active){
+
+        return employeeService.updateActiveStatus(id, active);
+    }
+
+    //Patch Bonus Update
+    @PatchMapping("/bonus")
+    public List<EmployeeDTO> updateBonus(@RequestParam(required = false) String role){
+
+        return employeeService.applyBouns(role);
     }
 }
